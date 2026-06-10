@@ -1,0 +1,64 @@
+# ============================================================
+# FINTRACK — Configuración Principal
+# ============================================================
+
+spring:
+  application:
+    name: fintrack-backend
+
+  # ── Base de Datos PostgreSQL ────────────────────────────────
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/FinTracker1}
+    username: ${DB_USERNAME:Jacy1}
+    password: ${DB_PASSWORD:Jose123}
+    driver-class-name: org.postgresql.Driver
+
+  # ── JPA / Hibernate ──────────────────────────────────────────
+  jpa:
+    hibernate:
+      ddl-auto: ${DDL_AUTO:update}
+    show-sql: false
+    open-in-view: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+
+  # ── Jackson — Configuración de serialización/deserialización ─
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    deserialization:
+      fail-on-unknown-properties: false
+    default-property-inclusion: non_null
+
+# Swagger / OpenAPI
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    enabled: true
+    tags-sorter: alpha
+    operations-sorter: alpha
+
+  # ── Seed: carga las 11 categorías al arrancar ─────────────────
+  sql:
+    init:
+      mode: always
+      data-locations: classpath:db/data.sql
+
+# ── JWT ────────────────────────────────────────────────────────
+jwt:
+  secret: ${JWT_SECRET:fintrack-super-secret-key-change-in-production-2024}
+  expiration: ${JWT_EXPIRATION:86400000}
+
+# ── Servidor ───────────────────────────────────────────────────
+server:
+  port: 8080
+
+# ── Logs ───────────────────────────────────────────────────────
+logging:
+  level:
+    com.FinTrack: DEBUG
+    org.springframework.security: WARN
